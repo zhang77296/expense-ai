@@ -3,3 +3,7 @@ uvicorn
 pydantic
 python-dotenv
 requests
+python-multipart
+openai
+streamlit
+pandas

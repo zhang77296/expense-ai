@@ -23,3 +23,6 @@ uploads/
 Thumbs.db
 desktop.ini
 
+# Streamlit 缓存
+.streamlit/
+
