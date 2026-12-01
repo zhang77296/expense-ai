@@ -67,5 +67,7 @@ def answer_question(question):
 
 if __name__ == "__main__":
     question = input("想查什么？")
-    print(answer_question(question))
-
+    try:
+        print(answer_question(question))
+    except ValueError as error:
+        print(error)
