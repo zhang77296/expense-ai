@@ -1,28 +1,19 @@
-import csv
-import sqlite3
-from pathlib import Path
+"""把 demo_bills.csv 灌进数据库，给演示和评审用。
 
-DB_PATH = "expense.db"
-CSV_PATH = "demo_bills.csv"
+    python load_demo.py
 
-def load_demo_data():
-    conn = sqlite3.connect(DB_PATH)
-    cur = conn.cursor()
+CSV 表头是 date,category,amount,remark。这里复用 database.import_csv，
+好处是入库前会过一遍 schemas.Expense 校验，脏数据直接报错，不会悄悄写进去。
+"""
 
-    with open(CSV_PATH, "r", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            cur.execute("""
-                INSERT INTO expenses (date, category, amount, note)
-                VALUES (?, ?, ?, ?)
-            """, (row["date"], row["category"], float(row["amount"]), row["remark"]))
+from database import import_csv, init_db
 
-    conn.commit()
-    conn.close()
-    print("✅ 样例账单导入成功！")
+
+def main() -> None:
+    init_db()
+    count = import_csv("demo_bills.csv")
+    print(f"已导入 {count} 条示例账单")
+
 
 if __name__ == "__main__":
-    if not Path(CSV_PATH).exists():
-        print("❌ 找不到 demo_bills.csv")
-    else:
-        load_demo_data()
+    main()

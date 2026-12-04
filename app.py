@@ -1,3 +1,5 @@
+import os
+
 import streamlit as st
 import requests
 import pandas as pd
@@ -7,7 +9,7 @@ st.title("💰 AI 智能记账助手")
 st.write("恭喜！前端已成功连接后端真实数据库。")
 
 # 队长的后端地址
-BACKEND_URL = "http://127.0.0.1:8000"
+BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
 
 # --- 区域 1：图表展示 ---
 st.subheader("📊 消费统计图表")
