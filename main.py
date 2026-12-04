@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from query_parser import answer_question
+from query_ai import answer_with_ai
 app = FastAPI(title="记账AI")
 
 
@@ -51,9 +51,9 @@ class AskReq(BaseModel):
     question: str
 
 @app.post("/query/ask")
-async def ask_question(req: AskReq):
+def ask_question(req: AskReq):
     try:
-        result = answer_question(req.question)
+        result = answer_with_ai(req.question)
         return {"reply": result}
     except Exception as e:
         return {"reply": f"暂时无法处理该查询，错误：{str(e)}"}
