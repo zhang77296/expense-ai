@@ -1,10 +1,9 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from query_parser import answer_question
+from query_ai import answer_with_ai
 import database
 from schemas import Expense
 from upload import router as ocr_router
-
 app = FastAPI(title="记账AI")
 app.include_router(ocr_router)
 # 起服务时保证表结构存在，评审第一次访问就不会 500
@@ -108,9 +107,9 @@ class AskReq(BaseModel):
     question: str
 
 @app.post("/query/ask")
-async def ask_question(req: AskReq):
+def ask_question(req: AskReq):
     try:
-        result = answer_question(req.question)
+        result = answer_with_ai(req.question)
         return {"reply": result}
     except Exception as e:
         return {"reply": f"暂时无法处理该查询，错误：{str(e)}"}
