@@ -1,4 +1,4 @@
-# 记账 AI 助手（expense-ai）
+﻿# 记账 AI 助手（expense-ai）
 
 2026 GDUF 人工智能工作室二轮考核 · 方向一（AI 应用）· 选题 A：个人记账与消费分析 AI 助手。
 
@@ -53,7 +53,7 @@ expense-ai/
 └── docker-compose.yml
 ```
 
-![前端仪表盘](01_frontend_dashboard.png)
+![前端仪表盘](assets/01_frontend_dashboard.png)
 
 ## 快速开始（本地）
 
@@ -204,3 +204,4 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/query/ask `
 5. **自然语言查账覆盖面窄**：`query_parser.py` 目前只认「今天 / 昨天 + 餐饮类」的问法，`这个月吃饭花了多少`「上个月交通花了多少」这类还不支持，问句不匹配时会明确返回不支持，不会硬编结果。这是下一步要补的重点。
 6. **自动化测试只覆盖 OCR 链路**：`test_ocr.py` 53 项断言覆盖图片校验、双 provider、错误码、草稿过期、入库全链路；其余模块靠上面「功能验证」的手工命令核对。
 7. **前端功能偏演示**：Streamlit 单页做了统计图表、查账、账单列表；图片上传走 `/docs` 而不是页面上直接传，答辩时会说明。
+
