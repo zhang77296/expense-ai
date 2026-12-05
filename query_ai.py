@@ -101,6 +101,15 @@ def answer_with_ai(question):
     if not question:
         return "请输入要查询的问题。"
 
+    if question.rstrip("？?。") in (
+        "我这个月总共花了多少钱",
+        "这个月总共花了多少钱",
+        "本月总共花了多少钱",
+    ):
+        month = date.today()
+        total = monthly_total(month.year, month.month, None)
+        return f"{month.year}年{month.month}月的总支出是 {total:.2f} 元。"
+
     api_key = os.getenv("LLM_API_KEY", "").strip()
     if api_key and OpenAI is not None:
         try:
