@@ -27,7 +27,7 @@ def monthly_total(year, month, category):
         row["amount"]
         for row in rows
         if start_text <= row["date"] < end_text
-        and row["category"] == category
+        and (category is None or row["category"] == category)
     )
 
 if __name__ == "__main__":
