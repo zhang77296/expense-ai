@@ -53,7 +53,7 @@ expense-ai/
 └── docker-compose.yml
 ```
 
-![前端仪表盘](01_frontend_dashboard.png)
+![前端仪表盘](assets/01_frontend_dashboard.png)
 
 ## 快速开始（本地）
 
